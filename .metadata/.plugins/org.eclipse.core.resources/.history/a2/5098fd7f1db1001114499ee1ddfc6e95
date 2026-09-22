@@ -1,0 +1,11 @@
+package com.klef.soa.sdp.entity;
+
+public class Student {
+	private long id;
+	private String name;
+	private age;
+	private depatment;
+	private 
+	
+
+}

@@ -1,0 +1,94 @@
+package com.klef.soa.sdp.controller;
+
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import com.klef.soa.sdp.dto.AcademicTranscriptDTO;
+import com.klef.soa.sdp.dto.ResultRequestDTO;
+import com.klef.soa.sdp.dto.SemesterResultDTO;
+import com.klef.soa.sdp.entity.Result;
+import com.klef.soa.sdp.service.ResultService;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/results")
+@CrossOrigin(origins = "*")
+@Tag(name = "Result & Academic Evaluation API", description = "Operations for recording marks, automated grade assignments, GPA/CGPA computation, and transcript generation")
+public class ResultController {
+
+    @Autowired
+    private ResultService resultService;
+
+    @PostMapping
+    @Operation(summary = "Record course marks & calculate grade", description = "Records internal & external marks for a student, automatically computing grade, grade points, and pass/fail status")
+    public ResponseEntity<Result> recordResult(@Valid @RequestBody ResultRequestDTO request) {
+        Result saved = resultService.recordResult(request);
+        return new ResponseEntity<>(saved, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/batch")
+    @Operation(summary = "Batch record course results", description = "Upload multiple course marks simultaneously")
+    public ResponseEntity<List<Result>> recordBatchResults(@Valid @RequestBody List<ResultRequestDTO> requests) {
+        List<Result> savedList = resultService.recordBatchResults(requests);
+        return new ResponseEntity<>(savedList, HttpStatus.CREATED);
+    }
+
+    @GetMapping
+    @Operation(summary = "Get all result records", description = "Retrieves all academic result entries across all students")
+    public ResponseEntity<List<Result>> getAllResults() {
+        return ResponseEntity.ok(resultService.getAllResults());
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "Get result by ID", description = "Fetches a single course result by primary key ID")
+    public ResponseEntity<Result> getResultById(@PathVariable Long id) {
+        return ResponseEntity.ok(resultService.getResultById(id));
+    }
+
+    @GetMapping("/student/{studentId}")
+    @Operation(summary = "Get all results for a student", description = "Lists all individual course results recorded for a student")
+    public ResponseEntity<List<Result>> getResultsByStudentId(@PathVariable Long studentId) {
+        return ResponseEntity.ok(resultService.getResultsByStudentId(studentId));
+    }
+
+    @GetMapping("/student/{studentId}/semester/{semester}")
+    @Operation(summary = "Get semester results & GPA", description = "Calculates Semester Grade Point Average (GPA), credits earned, and lists course grades for that semester")
+    public ResponseEntity<SemesterResultDTO> getSemesterResult(
+            @PathVariable Long studentId,
+            @PathVariable int semester) {
+        return ResponseEntity.ok(resultService.getSemesterResult(studentId, semester));
+    }
+
+    @GetMapping("/student/{studentId}/cgpa")
+    @Operation(summary = "Calculate Cumulative GPA (CGPA)", description = "Computes student Cumulative GPA across all completed semesters and provides academic classification")
+    public ResponseEntity<Map<String, Object>> calculateCumulativeGPA(@PathVariable Long studentId) {
+        return ResponseEntity.ok(resultService.calculateCumulativeGPA(studentId));
+    }
+
+    @GetMapping("/student/{studentId}/transcript")
+    @Operation(summary = "Generate 360° Academic Transcript", description = "Synthesizes Student Profile (Student Service) + Attendance Summary & Exam Eligibility (Attendance Service) + Full Academic History & CGPA (Result Service)")
+    public ResponseEntity<AcademicTranscriptDTO> generateAcademicTranscript(@PathVariable Long studentId) {
+        return ResponseEntity.ok(resultService.generateAcademicTranscript(studentId));
+    }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Update marks and re-compute grade", description = "Modifies marks for an existing record and triggers automated re-grading")
+    public ResponseEntity<Result> updateResult(@PathVariable Long id, @Valid @RequestBody ResultRequestDTO request) {
+        return ResponseEntity.ok(resultService.updateResult(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Delete result record", description = "Deletes a result entry")
+    public ResponseEntity<Map<String, String>> deleteResult(@PathVariable Long id) {
+        resultService.deleteResult(id);
+        return ResponseEntity.ok(Map.of("message", "Result record deleted successfully for ID: " + id));
+    }
+}

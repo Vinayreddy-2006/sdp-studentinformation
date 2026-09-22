@@ -1,0 +1,175 @@
+package com.klef.soa.sdp.dto;
+
+public class AttendanceSummaryDTO {
+    private Long studentId;
+    private String courseCode;
+    private long totalClasses;
+    private long classesAttended;
+    private long classesAbsent;
+    private long classesExcused;
+    private double attendancePercentage;
+    private boolean examEligible;
+    private String eligibilityStatus;
+
+    public AttendanceSummaryDTO() {
+    }
+
+    public AttendanceSummaryDTO(Long studentId, String courseCode, long totalClasses, long classesAttended,
+            long classesAbsent, long classesExcused, double attendancePercentage, boolean examEligible,
+            String eligibilityStatus) {
+        this.studentId = studentId;
+        this.courseCode = courseCode;
+        this.totalClasses = totalClasses;
+        this.classesAttended = classesAttended;
+        this.classesAbsent = classesAbsent;
+        this.classesExcused = classesExcused;
+        this.attendancePercentage = attendancePercentage;
+        this.examEligible = examEligible;
+        this.eligibilityStatus = eligibilityStatus;
+    }
+
+    public Long getStudentId() {
+        return studentId;
+    }
+
+    public void setStudentId(Long studentId) {
+        this.studentId = studentId;
+    }
+
+    public String getCourseCode() {
+        return courseCode;
+    }
+
+    public void setCourseCode(String courseCode) {
+        this.courseCode = courseCode;
+    }
+
+    public long getTotalClasses() {
+        return totalClasses;
+    }
+
+    public void setTotalClasses(long totalClasses) {
+        this.totalClasses = totalClasses;
+    }
+
+    public long getClassesAttended() {
+        return classesAttended;
+    }
+
+    public void setClassesAttended(long classesAttended) {
+        this.classesAttended = classesAttended;
+    }
+
+    public long getClassesAbsent() {
+        return classesAbsent;
+    }
+
+    public void setClassesAbsent(long classesAbsent) {
+        this.classesAbsent = classesAbsent;
+    }
+
+    public long getClassesExcused() {
+        return classesExcused;
+    }
+
+    public void setClassesExcused(long classesExcused) {
+        this.classesExcused = classesExcused;
+    }
+
+    public double getAttendancePercentage() {
+        return attendancePercentage;
+    }
+
+    public void setAttendancePercentage(double attendancePercentage) {
+        this.attendancePercentage = attendancePercentage;
+    }
+
+    public boolean isExamEligible() {
+        return examEligible;
+    }
+
+    public void setExamEligible(boolean examEligible) {
+        this.examEligible = examEligible;
+    }
+
+    public String getEligibilityStatus() {
+        return eligibilityStatus;
+    }
+
+    public void setEligibilityStatus(String eligibilityStatus) {
+        this.eligibilityStatus = eligibilityStatus;
+    }
+
+    public static AttendanceSummaryDTOBuilder builder() {
+        return new AttendanceSummaryDTOBuilder();
+    }
+
+    public static class AttendanceSummaryDTOBuilder {
+        private Long studentId;
+        private String courseCode;
+        private long totalClasses;
+        private long classesAttended;
+        private long classesAbsent;
+        private long classesExcused;
+        private double attendancePercentage;
+        private boolean examEligible;
+        private String eligibilityStatus;
+
+        public AttendanceSummaryDTOBuilder studentId(Long studentId) {
+            this.studentId = studentId;
+            return this;
+        }
+
+        public AttendanceSummaryDTOBuilder courseCode(String courseCode) {
+            this.courseCode = courseCode;
+            return this;
+        }
+
+        public AttendanceSummaryDTOBuilder totalClasses(long totalClasses) {
+            this.totalClasses = totalClasses;
+            return this;
+        }
+
+        public AttendanceSummaryDTOBuilder classesAttended(long classesAttended) {
+            this.classesAttended = classesAttended;
+            return this;
+        }
+
+        public AttendanceSummaryDTOBuilder classesAbsent(long classesAbsent) {
+            this.classesAbsent = classesAbsent;
+            return this;
+        }
+
+        public AttendanceSummaryDTOBuilder classesExcused(long classesExcused) {
+            this.classesExcused = classesExcused;
+            return this;
+        }
+
+        public AttendanceSummaryDTOBuilder attendancePercentage(double attendancePercentage) {
+            this.attendancePercentage = attendancePercentage;
+            return this;
+        }
+
+        public AttendanceSummaryDTOBuilder examEligible(boolean examEligible) {
+            this.examEligible = examEligible;
+            return this;
+        }
+
+        public AttendanceSummaryDTOBuilder eligibilityStatus(String eligibilityStatus) {
+            this.eligibilityStatus = eligibilityStatus;
+            return this;
+        }
+
+        public AttendanceSummaryDTO build() {
+            return new AttendanceSummaryDTO(studentId, courseCode, totalClasses, classesAttended, classesAbsent, classesExcused, attendancePercentage, examEligible, eligibilityStatus);
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "AttendanceSummaryDTO [studentId=" + studentId + ", courseCode=" + courseCode + ", totalClasses="
+                + totalClasses + ", classesAttended=" + classesAttended + ", classesAbsent=" + classesAbsent
+                + ", classesExcused=" + classesExcused + ", attendancePercentage=" + attendancePercentage
+                + ", examEligible=" + examEligible + ", eligibilityStatus=" + eligibilityStatus + "]";
+    }
+}
